@@ -28,7 +28,9 @@ async function test() {
           for (const img of document.querySelectorAll('img[src]')) {
             img.loading = 'eager';
             await img.decode();
-            if (img.src.endsWith('.webp') && !img.src.includes(lang+'-')) throw Error(img.src);
+            if (new URL(img.src).pathname.endsWith('.webp') && !img.src.includes(lang+'-')) throw Error(img.src);
+            if (img.matches('.shot') && (img.naturalWidth!==1784 || img.naturalHeight!==1061 ||
+                !new URL(img.src).searchParams.has('v'))) throw Error('Unexpected wizard screenshot '+img.src);
           }
           if (schema['@type']==='FAQPage') {
             const entries = [...document.querySelectorAll('.faq details')];
@@ -84,7 +86,11 @@ async function test() {
       await p.click('.frame');
       await p.click('dialog .next');
       assert.equal(await p.textContent('.counter'),'2 / 2');
-      await p.locator('.viewport img').evaluate(img=>img.decode());
+      await p.locator('.viewport img').evaluate(async img=>{
+        await img.decode();
+        if (img.naturalWidth!==1784 || img.naturalHeight!==1061 ||
+            !new URL(img.src).searchParams.has('v')) throw Error('Unexpected result screenshot '+img.src);
+      });
       await p.click('.viewport img');
       assert(await p.isVisible('.viewport.zoom'));
       await p.keyboard.press('Escape');

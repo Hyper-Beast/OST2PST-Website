@@ -1,5 +1,6 @@
 """Build the localized static site using Python 3.10+."""
 from html import escape, unescape
+from hashlib import sha256
 from pathlib import Path
 import json
 import zipfile
@@ -43,6 +44,12 @@ def icon(key):
 def url(lang, page='home'):
     prefix = '' if lang == 'en-US' else lang.lower() + '/'
     return '/' + prefix + (routes[page] + '/' if routes[page] else '')
+
+
+def screenshot_url(lang, n):
+    path = f'assets/{lang}-{n}.webp'
+    digest = sha256((ROOT / path).read_bytes()).hexdigest()[:12]
+    return f'/{path}?v={digest}'
 
 
 def render(lang, page):
@@ -90,9 +97,9 @@ def render(lang, page):
     first = 2 if page == 'how' else 1
     order = [first, 3-first]
     captions = [t['source'], t['result']]
-    size = 'width="1784" height="1061"' if lang == 'pt-BR' else 'width="1774" height="1009"'
-    image = f'/assets/{lang}-{first}.webp'
-    dots = ''.join(f'<button data-image="/assets/{lang}-{n}.webp" aria-label="{captions[n-1]}" aria-pressed="{str(n == first).lower()}"></button>' for n in order)
+    size = 'width="1784" height="1061"'
+    image = screenshot_url(lang, first)
+    dots = ''.join(f'<button data-image="{screenshot_url(lang, n)}" aria-label="{captions[n-1]}" aria-pressed="{str(n == first).lower()}"></button>' for n in order)
     arrows = ''.join(f'<button class="round {k}" aria-label="{t[k]}">{icon(direction)}</button>'
                      for k, direction in [('previous', 'left'), ('next', 'right')])
     gallery = f'''<figure id="screenshots" aria-label="{t["shots"]}">

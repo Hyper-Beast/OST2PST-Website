@@ -33,5 +33,5 @@ The connected Worker supplies the name. Leave build watch paths at their default
 
 - Update `VERSION` in `generate.py` after the matching Windows x64 ZIP is available on GitHub Releases. Verify the download before publishing.
 - Edit translations in `locales/`. Each page uses the matching localized MailArchive Pro pages. Both Microsoft Store product links use the fixed campaign ID `ost2pst_website` and include no user identifiers.
-- The screenshots are from public product listings and use sample mail. Keep real mailbox data out of this directory.
+- Use the converter release's native GUI test captures at 192 DPI for both wizard screens in all ten languages. The current captures are from 1.2.6.0 with the test output path replaced by a sample path. The MailArchive Pro preview uses sample mail. Keep real mailbox data out of this directory.
 - Inter is distributed under the [SIL Open Font License](assets/Inter-LICENSE.txt).
