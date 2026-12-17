@@ -209,7 +209,11 @@ def render(lang, page):
 
 def build():
     verification = 'googlef1d60b955693db8b.html'
-    files = {verification: (ROOT / verification).read_bytes()}
+    proof = (ROOT / verification).read_bytes()
+    # Serve the exact .html path without Cloudflare's extensionless redirect.
+    target = verification.removesuffix('.html') + '.txt'
+    files = {verification: proof, target: proof,
+             '_redirects': f'/{verification} /{target} 200\n'}
     links = []
     for lang in strings:
         for page in routes:
