@@ -208,7 +208,8 @@ def render(lang, page):
 
 
 def build():
-    files = {}
+    verification = 'googlef1d60b955693db8b.html'
+    files = {verification: (ROOT / verification).read_bytes()}
     links = []
     for lang in strings:
         for page in routes:
