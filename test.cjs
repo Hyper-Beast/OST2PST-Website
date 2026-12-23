@@ -29,7 +29,7 @@ async function test() {
             img.loading = 'eager';
             await img.decode();
             if (new URL(img.src).pathname.endsWith('.webp') && !img.src.includes(lang+'-')) throw Error(img.src);
-            if (img.matches('.shot') && (img.naturalWidth!==1784 || img.naturalHeight!==1061 ||
+            if (img.matches('.shot') && (img.naturalWidth!==1774 || img.naturalHeight!==1153 ||
                 !new URL(img.src).searchParams.has('v'))) throw Error('Unexpected wizard screenshot '+img.src);
           }
           if (schema['@type']==='FAQPage') {
@@ -39,8 +39,16 @@ async function test() {
               q.acceptedAnswer.text===entries[i].querySelector('p').textContent)) throw Error(location.href);
           }
           const promo = document.querySelector('.promo');
-          if (promo && (!promo.textContent.includes('US$9.99') || !promo.textContent.includes('20') ||
-              promo.querySelectorAll('.features a').length!==5)) throw Error('Promotion '+location.href);
+          if (promo && (!['MailArchive Pro 2.0','20','50','Codex'].every(s=>promo.textContent.includes(s)) ||
+              !promo.querySelector('.demo[href$="/ai-mcp/#ai-demo"]') ||
+              !promo.querySelector('.features a[href$="/free-pst-tools/"]') ||
+              !promo.querySelector('.terms a[href$="/pricing/"]') ||
+              !promo.querySelector('.preview img[src*="-pro.webp?v="]'))) throw Error('Promotion '+location.href);
+          if (schema['@type']==='SoftwareApplication') {
+            const version = schema.softwareVersion;
+            if (!version || !schema.downloadUrl.endsWith('/v'+version+'/OST2PST-Windows-x64-v'+version+'.zip') ||
+                !links.some(a=>a.href===schema.downloadUrl)) throw Error('Download '+location.href);
+          }
           const stores = links.filter(a=>a.hostname==='apps.microsoft.com');
           return {
             lang, language:schema.inLanguage, url:schema.url,
@@ -88,7 +96,7 @@ async function test() {
       assert.equal(await p.textContent('.counter'),'2 / 2');
       await p.locator('.viewport img').evaluate(async img=>{
         await img.decode();
-        if (img.naturalWidth!==1784 || img.naturalHeight!==1061 ||
+        if (img.naturalWidth!==1774 || img.naturalHeight!==1153 ||
             !new URL(img.src).searchParams.has('v')) throw Error('Unexpected result screenshot '+img.src);
       });
       await p.click('.viewport img');

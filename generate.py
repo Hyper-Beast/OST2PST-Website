@@ -13,7 +13,7 @@ HOST = 'https://ost2pst.kirin.work'
 PRO = 'https://mailarchivepro.kirin.work'
 STORE = 'https://apps.microsoft.com/detail/9PK80SGX7K82?cid=ost2pst_website'
 PRO_STORE = 'https://apps.microsoft.com/detail/9nf5ljnfhjbg?cid=ost2pst_website'
-VERSION = '1.2.6.0'
+VERSION = '1.2.8.0'
 ZIP = f'{REPO}/releases/download/v{VERSION}/OST2PST-Windows-x64-v{VERSION}.zip'
 EXTERNAL = 'target="_blank" rel="noopener noreferrer"'
 routes = {'home': '', 'how': 'how-to-convert', 'without': 'without-outlook',
@@ -97,7 +97,7 @@ def render(lang, page):
     first = 2 if page == 'how' else 1
     order = [first, 3-first]
     captions = [t['source'], t['result']]
-    size = 'width="1784" height="1061"'
+    size = 'width="1774" height="1153"'
     image = screenshot_url(lang, first)
     dots = ''.join(f'<button data-image="{screenshot_url(lang, n)}" aria-label="{captions[n-1]}" aria-pressed="{str(n == first).lower()}"></button>' for n in order)
     arrows = ''.join(f'<button class="round {k}" aria-label="{t[k]}">{icon(direction)}</button>'
@@ -114,18 +114,21 @@ def render(lang, page):
 
     pro_tools = ''.join(pro_link(k, slug) for k, slug in [
         ('ost', 'ost-viewer'), ('pst', 'pst-viewer'), ('repair', 'free-pst-repair'),
-        ('fileReading', 'msg-eml-viewer'), ('exporting', 'email-export')])
-    free = sep.join(t[k] for k in ('freeTools', 'freeFiles', 'freeExport'))
-    reader = sep.join(t[k] for k in ('readerLimit', 'purchase'))
+        ('pstTools', 'free-pst-tools'), ('fileReading', 'msg-eml-viewer'), ('exporting', 'email-export')])
+    free = sep.join(t[k] for k in ('freeTools', 'freeFiles'))
+    limits = sep.join(t[k] for k in ('limits', 'purchase'))
+    privacy = sep.join(t[k] for k in ('localData', 'aiPrivacy'))
     promo = f'''<section class="wrap" id="mailarchive-pro"><div class="promo">
       <div class="pitch"><a class="brand" href="{PRO}{home}" {EXTERNAL}>
-      <img src="/assets/pro.png" width="36" height="36" alt="">MailArchive Pro {icon('external')}</a>
+      <img src="/assets/pro.png" width="36" height="36" alt="">MailArchive Pro 2.0 {icon('external')}</a>
       <h2>{t['proTitle']}</h2><p>{t['proIntro']}</p>
+      <p class="ai">{t['aiPitch']}</p>
+      <a class="demo" href="{PRO}{home}ai-mcp/#ai-demo" {EXTERNAL}>{t['watch']} {icon('external')}</a>
       <div class="features">{pro_tools}</div></div>
       <a class="preview" href="{PRO}{home}" {EXTERNAL}><img loading="lazy" width="1600" height="900"
-       src="/assets/{lang}-pro.webp" alt="MailArchive Pro · {t['shots']}"></a>
-      <div class="terms"><p>{free}</p><p>{reader}</p>
-      <div><a href="{PRO}{home}pricing/" {EXTERNAL}>{t["pricing"]} · US$9.99 {icon('external')}</a> {t["note"]}</div></div>
+       src="{screenshot_url(lang, 'pro')}" alt="MailArchive Pro 2.0 · {t['shots']}"></a>
+      <div class="terms"><p><strong>{free}</strong></p>
+      <p>{limits} {pro_link("pricing", "pricing")}</p><p>{privacy}</p></div>
       <a class="btn primary" href="{PRO_STORE}" {EXTERNAL}>{icon('windows')}MailArchive Pro · Microsoft Store {icon('external')}</a></div></section>'''
 
     steps = ''.join(f'<li><h3>{t[k]}</h3><p>{t[k+"Text"]}</p></li>' for k in ('source','dest','result'))
@@ -138,7 +141,8 @@ def render(lang, page):
     formats = f'Unicode OST (4 KiB) → Unicode PST. {t["scope"]}'
     answers = {'costQ': t['cost'], 'systemQ': system, 'without': t['offline'], 'format': formats,
                'spaceQ': t['space'], 'resume': t['resumeText'],
-               'compare': t['proIntro'] + '\n\nMailArchive Pro · ' + free + sep + reader}
+               'compare': 'OST2PST · ' + t['cost'] + '\n\nMailArchive Pro 2.0 · ' + sep.join(
+                   (t['proIntro'], free, t['aiPitch'], limits, privacy))}
     faq = ''.join(f'<details><summary>{t[q]}{icon("down")}</summary><p>{a}</p></details>' for q,a in answers.items())
     tag = 'h1' if page == 'faq' else 'h2'
     questions = f'<section class="narrow faq"><{tag}>{t["questions"]}</{tag}>{faq}</section>'
@@ -182,7 +186,8 @@ def render(lang, page):
               'inLanguage': lang, 'name': unescape(title), 'description': unescape(desc)}
     if page == 'home':
         schema.update({'@type': 'SoftwareApplication', 'name': 'OST2PST', 'operatingSystem': unescape(system),
-                       'applicationCategory': 'UtilitiesApplication', 'downloadUrl': STORE, 'screenshot': HOST + image,
+                       'applicationCategory': 'UtilitiesApplication', 'downloadUrl': ZIP, 'softwareVersion': VERSION,
+                       'screenshot': HOST + image,
                        'license': 'https://opensource.org/license/mit/', 'isAccessibleForFree': True, 'sameAs': REPO,
                        'author': {'@type': 'Person', 'name': 'Kirin Huang'},
                        'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'USD', 'url': STORE}})
@@ -201,7 +206,7 @@ def render(lang, page):
 <meta property="og:image" content="{HOST}{image}"><meta property="og:url" content="{HOST}{path}">
 <meta name="theme-color" content="#060913"><link rel="icon" href="/assets/icon.png">
 <link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css"><script defer src="/assets/site.js"></script>
+<link rel="stylesheet" href="/assets/site.css?v={VERSION}"><script defer src="/assets/site.js"></script>
 <script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>
 </head><body class="{'home' if page == 'home' else 'guide' if page in ('how', 'without') else 'info'}"><div class="sky" aria-hidden="true"><canvas></canvas></div>
 {header}<main>{body}</main>{footer}</body></html>'''

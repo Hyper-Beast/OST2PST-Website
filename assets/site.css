@@ -100,14 +100,19 @@ h1,h2,h3,.related,.features{hyphens:auto;overflow-wrap:anywhere}
 .related a:hover,.features a:hover,.terms a:hover{color:white}
 .related svg,.features svg,.terms svg{width:16px;height:16px}
 .promo{background:radial-gradient(ellipse at right top,#3a327970,transparent 68%),linear-gradient(120deg,#10182b,#0b101f);border:1px solid #aba3ff38;border-radius:30px;padding:clamp(25px,3.2vw,48px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:34px;align-items:center}
-.pitch h2{font-size:clamp(31px,3vw,43px);margin:22px 0 16px}
+.pitch h2{font-size:clamp(31px,3vw,43px);margin:22px 0 16px;color:#78e6c2}
+.pitch .ai{margin-top:16px}
+.pitch .demo{display:inline-flex;align-items:center;gap:6px;margin-top:8px;color:#93c6ff;font-weight:650}
+.pitch .demo:hover{color:white}
+.pitch .demo svg{width:18px;height:18px}
 .pitch .brand{width:fit-content;font-size:18px}
 .features{margin-top:20px;gap:6px 18px}
 .features a,.terms a{color:#bdb7ff}
 .preview img{width:100%;height:auto;display:block;border-radius:12px;box-shadow:0 16px 52px #04071380,0 0 0 5px #ceccff24}
 .preview:hover{transform:translateY(-3px)}
 .terms{grid-column:1/-1;border-top:1px solid var(--line);padding-top:24px;font-size:15px;color:var(--muted)}
-.terms div,.terms p+p{margin-top:10px}
+.terms strong{color:#78e6c2}
+.terms p+p{margin-top:10px}
 article>p.install{font-size:16px;color:var(--muted)}
 .promo .primary{grid-column:1/-1;justify-self:start;margin-top:-12px;background:linear-gradient(115deg,#3066ed,#6748d8)}
 .command{display:flex;align-items:center;padding:18px;gap:14px;justify-content:space-between;border:1px solid var(--line);border-radius:14px;background:#101a2c;margin-top:14px}
@@ -184,7 +189,7 @@ footer img{width:31px;height:31px}
   .related{gap:16px;flex-direction:column;align-items:center}
   .command{flex-direction:column;align-items:flex-start}
   .promo{padding:23px;border-radius:20px}
-  .promo .primary{justify-self:stretch}
+  .promo .primary{justify-self:stretch;padding-inline:10px;font-size:14px;gap:6px}
   .hero>p,article>p{font-size:16px;max-width:490px}
   .buttons{gap:10px;flex-wrap:wrap;margin-top:26px}
   .btn{font-size:14px;padding:12px 17px;min-height:49px}
