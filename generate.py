@@ -13,14 +13,7 @@ HOST = 'https://ost2pst.kirin.work'
 VIEWER = 'https://github.com/Hyper-Beast/OpenMailStudio'
 STORE = 'https://apps.microsoft.com/detail/9PK80SGX7K82?cid=ost2pst_website'
 VERSION = '1.3.1.0'
-PREVIOUS = '1.2.8.0'
-
-
-def portable(version):
-    return f'{REPO}/releases/download/v{version}/OST2PST-Windows-x64-v{version}.zip'
-
-
-ZIP = portable(VERSION)
+ZIP = f'{REPO}/releases/download/v{VERSION}/OST2PST-Windows-x64-v{VERSION}.zip'
 EXTERNAL = 'target="_blank" rel="noopener noreferrer"'
 routes = {'home': '', 'how': 'how-to-convert', 'without': 'without-outlook',
           'cli': 'command-line', 'faq': 'faq', 'privacy': 'privacy'}
@@ -81,9 +74,7 @@ def render(lang, page):
     cta = f'<a class="btn primary" {store_link}>{icon("windows")}{t["get"]}</a>'
     github_icon = '<svg aria-hidden="true" class="github" viewBox="0 0 24 24"><path d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.24c-3.34.73-4.04-1.42-4.04-1.42-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.21.09 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.31 3.5 1 .11-.78.42-1.31.76-1.61-2.67-.3-5.47-1.34-5.47-5.94 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.49 5.93.43.37.82 1.11.82 2.24v3.3c0 .32.22.7.83.58A12 12 0 0 0 12 .5Z"/></svg>'
     downloads = f'''<div class="buttons">{cta}
-      <a class="btn secondary" href="{ZIP}" {EXTERNAL}>{icon("export")}{t["portable"]} <small>v{VERSION}</small></a></div>
-      <div class="versions"><a href="{REPO}/releases" {EXTERNAL}>{t["previousVersions"]}</a>
-      · <a href="{portable(PREVIOUS)}" {EXTERNAL}>{t["portable"]} v{PREVIOUS}</a></div>'''
+      <a class="btn secondary" href="{ZIP}" {EXTERNAL}>{icon("export")}{t["portable"]} <small>v{VERSION}</small></a></div>'''
     nav = f'''<a href="{url(lang,'how')}">{t["guide"]}</a>
       <a href="{url(lang,'cli')}">{t["cli"]}</a>
       <a href="{url(lang,'faq')}">{t["faq"]}</a>

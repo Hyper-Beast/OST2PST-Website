@@ -51,12 +51,13 @@ async function test() {
                 promo.querySelector('.preview')?.href!==readme ||
                 !promo.querySelector('.preview img[src="/assets/message.webp"]'))))
             throw Error('OpenMailStudio recommendation '+location.href);
-          if (!['faq/','privacy/'].includes(route)) {
-            for (const v of ['1.2.8.0','1.3.1.0']) {
-              const zip='https://github.com/Hyper-Beast/OST2PST/releases/download/v'+v+'/OST2PST-Windows-x64-v'+v+'.zip';
-              if (!links.some(a=>a.href===zip)) throw Error('Missing '+zip);
-            }
-          }
+          const releases='https://github.com/Hyper-Beast/OST2PST/releases';
+          const zip=releases+'/download/v1.3.1.0/OST2PST-Windows-x64-v1.3.1.0.zip';
+          const downloads=links.filter(a=>a.href.startsWith(releases+'/download/'));
+          const expected=['faq/','privacy/'].includes(route)?0:1;
+          if (downloads.length!==expected || downloads.some(a=>a.href!==zip) ||
+              links.some(a=>a.href===releases) || document.querySelector('.versions'))
+            throw Error('Expected only the final portable release on '+location.href);
           if (schema['@type']==='SoftwareApplication') {
             const version = schema.softwareVersion;
             if (!version || !schema.downloadUrl.endsWith('/v'+version+'/OST2PST-Windows-x64-v'+version+'.zip') ||

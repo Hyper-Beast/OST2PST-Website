@@ -1,6 +1,6 @@
 # OST2PST website
 
-OST2PST 1.3.1.0 is the final standalone release. Future maintenance and new features continue in [OpenMailStudio](https://github.com/Hyper-Beast/OpenMailStudio). This site keeps the original downloads and tutorials available.
+OST2PST 1.3.1.0 is the final standalone release. Future maintenance and new features continue in [OpenMailStudio](https://github.com/Hyper-Beast/OpenMailStudio). This site keeps the final release and tutorials available.
 
 [Download OST2PST](https://github.com/Hyper-Beast/OST2PST/releases/latest) · [Converter source code](https://github.com/Hyper-Beast/OST2PST) · [Report an issue](https://github.com/Hyper-Beast/OST2PST/issues)
 
@@ -33,7 +33,7 @@ The connected Worker supplies the name. Leave build watch paths at their default
 
 ## Updating content
 
-- Keep both the final 1.3.1.0 ZIP and the previous 1.2.8.0 ZIP linked alongside the OST2PST Microsoft Store listing. The Store link uses the fixed campaign ID `ost2pst_website`.
+- Only offer the final 1.3.1.0 portable ZIP alongside the OST2PST Microsoft Store listing. The Store link uses the fixed campaign ID `ost2pst_website`.
 - Edit translations in `locales/`. The maintenance notice links to the matching OpenMailStudio README. The OpenMailStudio download button opens its GitHub Releases page.
 - Wizard screenshots come from the final release's native GUI tests at 192 DPI using a temporary drive and synthetic mail. The OpenMailStudio preview shows a fictional HTML reply. Keep real mailbox data out of this directory.
 - Inter is distributed under the [SIL Open Font License](assets/Inter-LICENSE.txt).

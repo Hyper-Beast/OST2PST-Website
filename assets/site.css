@@ -51,12 +51,10 @@ summary::-webkit-details-marker{display:none}
 .secondary:hover,.round:hover{background:#2b395ccc;border-color:#ffffff80}
 .maintenance{padding:12px 0;font-size:14px;line-height:1.6;text-align:center;text-wrap:balance;color:#c3d5ec;background:#102239aa;border-bottom:1px solid #7ab7ff26}
 .maintenance strong{font-weight:620;color:#fff}
-.maintenance a,.versions a{color:#86e4d0;text-decoration:underline;text-underline-offset:3px}
+.maintenance a{color:#86e4d0;text-decoration:underline;text-underline-offset:3px}
 .maintenance a{white-space:nowrap;font-weight:600}
 .maintenance svg{display:inline-block;vertical-align:middle;margin-left:2px;width:15px;height:15px}
-.maintenance a:hover,.versions a:hover{color:white}
-.versions{width:fit-content;max-width:100%;margin:12px auto 0;padding:5px 10px;border-radius:10px;background:#080e20de;color:var(--muted);text-align:center;font-size:14px}
-.versions a{color:var(--blue);margin:0 3px;display:inline-block}
+.maintenance a:hover{color:white}
 .hero{text-align:center;padding-top:clamp(38px,3.6vw,54px)}
 article{text-align:center;padding-top:64px}
 .hero h1{font-size:min(5.7vw,82px);margin:0 auto 16px;font-weight:660;letter-spacing:-.068em;line-height:1.1}
@@ -190,7 +188,7 @@ footer img{width:31px;height:31px}
   .promo{padding:23px;border-radius:20px}
   .promo .primary{width:100%;padding-inline:10px;font-size:14px;gap:6px}
   .maintenance strong{display:block}
-  .maintenance,.versions{font-size:13px}
+  .maintenance{font-size:13px}
   .hero>p,article>p{font-size:16px;max-width:490px}
   .buttons{gap:10px;flex-wrap:wrap;margin-top:26px}
   .btn{font-size:14px;padding:12px 17px;min-height:49px}
