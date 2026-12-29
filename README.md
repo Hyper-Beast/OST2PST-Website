@@ -1,5 +1,7 @@
 # OST2PST website
 
+OST2PST 1.3.1.0 is the final standalone release. Future maintenance and new features continue in [OpenMailStudio](https://github.com/Hyper-Beast/OpenMailStudio). This site keeps the original downloads and tutorials available.
+
 [Download OST2PST](https://github.com/Hyper-Beast/OST2PST/releases/latest) · [Converter source code](https://github.com/Hyper-Beast/OST2PST) · [Report an issue](https://github.com/Hyper-Beast/OST2PST/issues)
 
 The static site targets [ost2pst.kirin.work](https://ost2pst.kirin.work/). It has ten languages, with English at the root. HTML, metadata, the sitemap and the upload ZIP are generated using only the Python 3.10+ standard library.
@@ -31,7 +33,7 @@ The connected Worker supplies the name. Leave build watch paths at their default
 
 ## Updating content
 
-- Update `VERSION` in `generate.py` after the matching Windows x64 ZIP is available on GitHub Releases. Verify the download before publishing.
-- Edit translations in `locales/`. Each page uses the matching localized MailArchive Pro pages. Both Microsoft Store product links use the fixed campaign ID `ost2pst_website` and include no user identifiers.
-- Use the converter release's native GUI test captures at 192 DPI for both wizard screens in all ten languages. The 1.2.8.0 captures use a temporary drive and synthetic mail. The MailArchive Pro 2.0 preview uses sample mail. Keep real mailbox data out of this directory.
+- Keep both the final 1.3.1.0 ZIP and the previous 1.2.8.0 ZIP linked alongside the OST2PST Microsoft Store listing. The Store link uses the fixed campaign ID `ost2pst_website`.
+- Edit translations in `locales/`. The maintenance notice links to the matching OpenMailStudio README. The OpenMailStudio download button opens its GitHub Releases page.
+- Wizard screenshots come from the final release's native GUI tests at 192 DPI using a temporary drive and synthetic mail. The OpenMailStudio preview shows a fictional HTML reply. Keep real mailbox data out of this directory.
 - Inter is distributed under the [SIL Open Font License](assets/Inter-LICENSE.txt).

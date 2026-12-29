@@ -10,11 +10,17 @@ DEST = ROOT / 'dist'
 ARCHIVE = ROOT / 'build' / 'ost2pst-site.zip'
 REPO = 'https://github.com/Hyper-Beast/OST2PST'
 HOST = 'https://ost2pst.kirin.work'
-PRO = 'https://mailarchivepro.kirin.work'
+VIEWER = 'https://github.com/Hyper-Beast/OpenMailStudio'
 STORE = 'https://apps.microsoft.com/detail/9PK80SGX7K82?cid=ost2pst_website'
-PRO_STORE = 'https://apps.microsoft.com/detail/9nf5ljnfhjbg?cid=ost2pst_website'
-VERSION = '1.2.8.0'
-ZIP = f'{REPO}/releases/download/v{VERSION}/OST2PST-Windows-x64-v{VERSION}.zip'
+VERSION = '1.3.1.0'
+PREVIOUS = '1.2.8.0'
+
+
+def portable(version):
+    return f'{REPO}/releases/download/v{version}/OST2PST-Windows-x64-v{version}.zip'
+
+
+ZIP = portable(VERSION)
 EXTERNAL = 'target="_blank" rel="noopener noreferrer"'
 routes = {'home': '', 'how': 'how-to-convert', 'without': 'without-outlook',
           'cli': 'command-line', 'faq': 'faq', 'privacy': 'privacy'}
@@ -57,6 +63,12 @@ def render(lang, page):
     t = {k: escape(v) for k, v in raw.items()}
     sep = '' if lang.startswith(('zh-', 'ja-')) else ' '
     home = url(lang)
+    viewer_page = VIEWER if lang == 'en-US' else f'{VIEWER}/blob/main/docs/i18n/README.{lang}.md'
+    viewer_link = f'<a href="{viewer_page}" {EXTERNAL}>OpenMailStudio{icon("external")}</a>'
+    assert t['successor'].count('OpenMailStudio') == 1
+    notice = f'''<aside class="maintenance"><div class="wrap">
+      <strong>{t["retired"]}</strong>{sep}{t["successor"].replace('OpenMailStudio', viewer_link)}
+      </div></aside>'''
     path = url(lang, page)
     localized = {l: url(l, page) for l in strings}
     alternate = ''.join(f'<link rel="alternate" hreflang="{l}" href="{HOST}{u}">\n'
@@ -69,11 +81,13 @@ def render(lang, page):
     cta = f'<a class="btn primary" {store_link}>{icon("windows")}{t["get"]}</a>'
     github_icon = '<svg aria-hidden="true" class="github" viewBox="0 0 24 24"><path d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.24c-3.34.73-4.04-1.42-4.04-1.42-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.21.09 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.31 3.5 1 .11-.78.42-1.31.76-1.61-2.67-.3-5.47-1.34-5.47-5.94 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.49 5.93.43.37.82 1.11.82 2.24v3.3c0 .32.22.7.83.58A12 12 0 0 0 12 .5Z"/></svg>'
     downloads = f'''<div class="buttons">{cta}
-      <a class="btn secondary" href="{ZIP}" {EXTERNAL}>{icon("export")}{t["portable"]} <small>v{VERSION}</small></a></div>'''
+      <a class="btn secondary" href="{ZIP}" {EXTERNAL}>{icon("export")}{t["portable"]} <small>v{VERSION}</small></a></div>
+      <div class="versions"><a href="{REPO}/releases" {EXTERNAL}>{t["previousVersions"]}</a>
+      · <a href="{portable(PREVIOUS)}" {EXTERNAL}>{t["portable"]} v{PREVIOUS}</a></div>'''
     nav = f'''<a href="{url(lang,'how')}">{t["guide"]}</a>
       <a href="{url(lang,'cli')}">{t["cli"]}</a>
       <a href="{url(lang,'faq')}">{t["faq"]}</a>
-      <a href="{home}#mailarchive-pro">MailArchive Pro</a>
+      <a href="{home}#openmailstudio">OpenMailStudio</a>
       <a class="repo" href="{REPO}" {EXTERNAL}>{github_icon}GitHub</a>'''
     header = f'''<header><div class="wrap bar">{brand}
       <nav id="nav">{nav}</nav>
@@ -97,7 +111,7 @@ def render(lang, page):
     first = 2 if page == 'how' else 1
     order = [first, 3-first]
     captions = [t['source'], t['result']]
-    size = 'width="1774" height="1153"'
+    size = 'width="1784" height="1061"'
     image = screenshot_url(lang, first)
     dots = ''.join(f'<button data-image="{screenshot_url(lang, n)}" aria-label="{captions[n-1]}" aria-pressed="{str(n == first).lower()}"></button>' for n in order)
     arrows = ''.join(f'<button class="round {k}" aria-label="{t[k]}">{icon(direction)}</button>'
@@ -109,27 +123,16 @@ def render(lang, page):
        <dialog aria-label="{t["shots"]}"><button class="round close" aria-label="{t["close"]}">{icon("close")}</button>
        <div class="viewport"><img alt=""></div>{arrows}<span class="counter"></span></dialog></figure>'''
 
-    def pro_link(key, slug):
-        return f'<a href="{PRO}{home}{slug}/" {EXTERNAL}>{t[key]} {icon("external")}</a>'
-
-    pro_tools = ''.join(pro_link(k, slug) for k, slug in [
-        ('ost', 'ost-viewer'), ('pst', 'pst-viewer'), ('repair', 'free-pst-repair'),
-        ('pstTools', 'free-pst-tools'), ('fileReading', 'msg-eml-viewer'), ('exporting', 'email-export')])
-    free = sep.join(t[k] for k in ('freeTools', 'freeFiles'))
-    limits = sep.join(t[k] for k in ('limits', 'purchase'))
-    privacy = sep.join(t[k] for k in ('localData', 'aiPrivacy'))
-    promo = f'''<section class="wrap" id="mailarchive-pro"><div class="promo">
-      <div class="pitch"><a class="brand" href="{PRO}{home}" {EXTERNAL}>
-      <img src="/assets/pro.png" width="36" height="36" alt="">MailArchive Pro 2.0 {icon('external')}</a>
-      <h2>{t['proTitle']}</h2><p>{t['proIntro']}</p>
-      <p class="ai">{t['aiPitch']}</p>
-      <a class="demo" href="{PRO}{home}ai-mcp/#ai-demo" {EXTERNAL}>{t['watch']} {icon('external')}</a>
-      <div class="features">{pro_tools}</div></div>
-      <a class="preview" href="{PRO}{home}" {EXTERNAL}><img loading="lazy" width="1600" height="900"
-       src="{screenshot_url(lang, 'pro')}" alt="MailArchive Pro 2.0 · {t['shots']}"></a>
-      <div class="terms"><p><strong>{free}</strong></p>
-      <p>{limits} {pro_link("pricing", "pricing")}</p><p>{privacy}</p></div>
-      <a class="btn primary" href="{PRO_STORE}" {EXTERNAL}>{icon('windows')}MailArchive Pro · Microsoft Store {icon('external')}</a></div></section>'''
+    promo = f'''<section class="wrap" id="openmailstudio"><div class="promo">
+      <div class="pitch"><a class="brand" href="{viewer_page}" {EXTERNAL}>
+      <img loading="lazy" src="/assets/openmailstudio.webp" width="36" height="36" alt="">OpenMailStudio {icon('external')}</a>
+      <h2>{t['viewerTitle']}</h2><p>{t['viewerIntro']}</p>
+      <p>{t['viewerFeatures']}</p>
+      <a class="btn primary" href="{VIEWER}/releases/latest" {EXTERNAL}>{t["getViewer"]} {icon("external")}</a>
+      </div>
+      <a class="preview" href="{viewer_page}" {EXTERNAL}><img loading="lazy" width="1600" height="900"
+       src="/assets/message.webp" alt="OpenMailStudio · {t['shots']}"></a>
+      </div></section>'''
 
     steps = ''.join(f'<li><h3>{t[k]}</h3><p>{t[k+"Text"]}</p></li>' for k in ('source','dest','result'))
     instructions = f'<ol class="steps">{steps}</ol>'
@@ -139,10 +142,9 @@ def render(lang, page):
     guides = '<div class="related">' + ''.join(related(k) for k in ('how','without','cli') if page != k) + '</div>'
     system = f'Windows 11 x64 · Windows 10 x64 (Microsoft Store 1809+, {t["portable"]} 1607+)'
     formats = f'Unicode OST (4 KiB) → Unicode PST. {t["scope"]}'
-    answers = {'costQ': t['cost'], 'systemQ': system, 'without': t['offline'], 'format': formats,
-               'spaceQ': t['space'], 'resume': t['resumeText'],
-               'compare': 'OST2PST · ' + t['cost'] + '\n\nMailArchive Pro 2.0 · ' + sep.join(
-                   (t['proIntro'], free, t['aiPitch'], limits, privacy))}
+    answers = {'maintained': sep.join(t[k] for k in ('retired', 'availability', 'successor')),
+               'compare': t['recommendation'], 'costQ': t['cost'], 'systemQ': system,
+               'without': t['offline'], 'format': formats, 'spaceQ': t['space'], 'resume': t['resumeText']}
     faq = ''.join(f'<details><summary>{t[q]}{icon("down")}</summary><p>{a}</p></details>' for q,a in answers.items())
     tag = 'h1' if page == 'faq' else 'h2'
     questions = f'<section class="narrow faq"><{tag}>{t["questions"]}</{tag}>{faq}</section>'
@@ -150,8 +152,9 @@ def render(lang, page):
     desc = t['lead']
     if page == 'home':
         title = f'OST2PST – {t["convertTitle"]} | Windows'
+        desc = sep.join((t['retired'], t['successor'], t['availability']))
         body = f'''<div class="hero wrap">
-          <h1>{t["title"]}<em>{t["accent"]}</em></h1><p>{desc}</p>{downloads}
+          <h1>{t["title"]}<em>{t["accent"]}</em></h1><p>{t["lead"]}</p>{downloads}
           {gallery}</div><section class="wrap tools"><h2>{t["how"]}</h2>
           {instructions}{guides}</section>{promo}{questions}'''
     elif page in ('how', 'without'):
@@ -209,7 +212,7 @@ def render(lang, page):
 <link rel="stylesheet" href="/assets/site.css?v={VERSION}"><script defer src="/assets/site.js"></script>
 <script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>
 </head><body class="{'home' if page == 'home' else 'guide' if page in ('how', 'without') else 'info'}"><div class="sky" aria-hidden="true"><canvas></canvas></div>
-{header}<main>{body}</main>{footer}</body></html>'''
+{header}{notice}<main>{body}</main>{footer}</body></html>'''
 
 
 def build():
@@ -225,10 +228,11 @@ def build():
             path = url(lang, page)
             files[path[1:] + 'index.html'] = render(lang, page)
             links.append(f'<url><loc>{HOST}{path}</loc></url>')
-        for n in (1, 2, 'pro'):
+        for n in (1, 2):
             key = f'assets/{lang}-{n}.webp'
             files[key] = (ROOT / key).read_bytes()
-    for name in ('site.css', 'site.js', 'icon.png', 'pro.png', 'inter.woff2', 'Inter-LICENSE.txt'):
+    for name in ('site.css', 'site.js', 'icon.png', 'openmailstudio.webp', 'message.webp',
+                 'inter.woff2', 'Inter-LICENSE.txt'):
         files['assets/' + name] = (ROOT / 'assets' / name).read_bytes()
     files['robots.txt'] = f'User-agent: *\nAllow: /\nSitemap: {HOST}/sitemap.xml\n'
     files['sitemap.xml'] = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + '\n'.join(links) + '\n</urlset>'

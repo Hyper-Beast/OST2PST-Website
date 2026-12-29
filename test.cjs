@@ -28,22 +28,35 @@ async function test() {
           for (const img of document.querySelectorAll('img[src]')) {
             img.loading = 'eager';
             await img.decode();
-            if (new URL(img.src).pathname.endsWith('.webp') && !img.src.includes(lang+'-')) throw Error(img.src);
-            if (img.matches('.shot') && (img.naturalWidth!==1774 || img.naturalHeight!==1153 ||
+            if (img.matches('.shot') && (!img.src.includes(lang+'-') || img.naturalWidth!==1784 || img.naturalHeight!==1061 ||
                 !new URL(img.src).searchParams.has('v'))) throw Error('Unexpected wizard screenshot '+img.src);
           }
           if (schema['@type']==='FAQPage') {
             const entries = [...document.querySelectorAll('.faq details')];
-            if (entries.length!==7 || !schema.mainEntity.every((q,i)=>
+            if (entries.length!==8 || schema.mainEntity.length!==entries.length || !schema.mainEntity.every((q,i)=>
               q.name===entries[i].querySelector('summary').textContent &&
               q.acceptedAnswer.text===entries[i].querySelector('p').textContent)) throw Error(location.href);
           }
-          const promo = document.querySelector('.promo');
-          if (promo && (!['MailArchive Pro 2.0','20','50','Codex'].every(s=>promo.textContent.includes(s)) ||
-              !promo.querySelector('.demo[href$="/ai-mcp/#ai-demo"]') ||
-              !promo.querySelector('.features a[href$="/free-pst-tools/"]') ||
-              !promo.querySelector('.terms a[href$="/pricing/"]') ||
-              !promo.querySelector('.preview img[src*="-pro.webp?v="]'))) throw Error('Promotion '+location.href);
+          const viewer='https://github.com/Hyper-Beast/OpenMailStudio';
+          const readme=lang==='en-US'?viewer:viewer+'/blob/main/docs/i18n/README.'+lang+'.md';
+          const route=location.pathname.slice(home.length);
+          const promo=document.querySelector('#openmailstudio .promo');
+          if (document.querySelector('.maintenance a')?.href!==readme ||
+              !document.querySelector('.maintenance strong')?.textContent.includes('OST2PST') ||
+              !links.some(a=>a.getAttribute('href')===home+'#openmailstudio') ||
+              /mailarchive\s*pro|9nf5ljnfhjbg|-pro\.webp/i.test(document.documentElement.outerHTML))
+            throw Error('Maintenance notice '+location.href);
+          if (Boolean(promo)!==['','how-to-convert/','without-outlook/','faq/'].includes(route) ||
+              (promo && (promo.querySelector('.primary')?.href!==viewer+'/releases/latest' ||
+                promo.querySelector('.preview')?.href!==readme ||
+                !promo.querySelector('.preview img[src="/assets/message.webp"]'))))
+            throw Error('OpenMailStudio recommendation '+location.href);
+          if (!['faq/','privacy/'].includes(route)) {
+            for (const v of ['1.2.8.0','1.3.1.0']) {
+              const zip='https://github.com/Hyper-Beast/OST2PST/releases/download/v'+v+'/OST2PST-Windows-x64-v'+v+'.zip';
+              if (!links.some(a=>a.href===zip)) throw Error('Missing '+zip);
+            }
+          }
           if (schema['@type']==='SoftwareApplication') {
             const version = schema.softwareVersion;
             if (!version || !schema.downloadUrl.endsWith('/v'+version+'/OST2PST-Windows-x64-v'+version+'.zip') ||
@@ -56,10 +69,9 @@ async function test() {
             canonical:document.querySelector('link[rel=canonical]').href,
             alternate:[...document.querySelectorAll('link[hreflang]')].map(a=>new URL(a.href).pathname),
             links:links.filter(a=>a.origin===location.origin).map(a=>a.pathname),
-            pro:links.filter(a=>a.hostname==='mailarchivepro.kirin.work').every(a=>a.pathname.startsWith(home)),
             store:stores.length>0 && stores.every(a=>a.target==='_blank' && a.relList.contains('noopener') &&
               a.relList.contains('noreferrer') && a.search==='?cid=ost2pst_website' &&
-              a.pathname==='/detail/'+(a.closest('.promo')?'9nf5ljnfhjbg':'9PK80SGX7K82'))
+              a.pathname==='/detail/9PK80SGX7K82')
           };
         });
         assert.equal(meta.lang,meta.language);
@@ -68,7 +80,7 @@ async function test() {
         assert.equal(meta.canonical,'https://ost2pst.kirin.work'+path);
         assert.equal(meta.alternate.length,11);
         assert([...meta.links,...meta.alternate].every(url=>paths.includes(url)));
-        assert(meta.pro && meta.store,path);
+        assert(meta.store,path);
         for (const width of [1440,1121,768,390,320]) {
           await p.setViewportSize({width,height:850});
           if (await p.evaluate(()=>document.documentElement.scrollWidth > innerWidth+1))
@@ -96,7 +108,7 @@ async function test() {
       assert.equal(await p.textContent('.counter'),'2 / 2');
       await p.locator('.viewport img').evaluate(async img=>{
         await img.decode();
-        if (img.naturalWidth!==1774 || img.naturalHeight!==1153 ||
+        if (img.naturalWidth!==1784 || img.naturalHeight!==1061 ||
             !new URL(img.src).searchParams.has('v')) throw Error('Unexpected result screenshot '+img.src);
       });
       await p.click('.viewport img');
