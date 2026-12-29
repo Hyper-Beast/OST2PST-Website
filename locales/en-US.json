@@ -1,4 +1,5 @@
 {
+  "donate": "Support OpenMailStudio development (optional)",
   "spaceQ": "How much free space do I need?",
   "space": "For a 50 GiB OST, the wizard suggests about 112.5 GiB of free space for temporary data and the new PST. Actual usage varies. Keep the source copy until you have checked the result.",
   "install": "Open the portable ZIP, extract OST2PST.exe and double-click it. If you installed the Store version, launch OST2PST from Start.",

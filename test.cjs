@@ -40,6 +40,13 @@ async function test() {
           const viewer='https://github.com/Hyper-Beast/OpenMailStudio';
           const readme=lang==='en-US'?viewer:viewer+'/blob/main/docs/i18n/README.'+lang+'.md';
           const route=location.pathname.slice(home.length);
+          const donations = document.querySelector('.donations');
+          const providers = [...document.querySelectorAll('.donation-links a')];
+          const targets = ['https://paypal.me/KirinH93','https://ko-fi.com/hyperbeast'];
+          if (!donations?.querySelector('span')?.textContent.includes('OpenMailStudio') ||
+              providers.length!==2 || providers.some((a,i)=>a.href!==targets[i] ||
+                a.target!=='_blank' || !a.relList.contains('noopener') || !a.relList.contains('noreferrer')))
+            throw Error('Donation links '+location.href);
           const promo=document.querySelector('#openmailstudio .promo');
           if (document.querySelector('.maintenance a')?.href!==readme ||
               !document.querySelector('.maintenance strong')?.textContent.includes('OST2PST') ||
@@ -86,6 +93,10 @@ async function test() {
           await p.setViewportSize({width,height:850});
           if (await p.evaluate(()=>document.documentElement.scrollWidth > innerWidth+1))
             errors.push(path+' overflow at '+width);
+          if (await p.locator('.donation-links a').evaluateAll(links=>links.some(a=>{
+            const box=a.getBoundingClientRect();
+            return box.left<0 || box.right>innerWidth || box.width<80 || box.height<(innerWidth<=760?44:38);
+          }))) errors.push(path+' donation button bounds at '+width);
         }
       }
       await p.close();
@@ -94,8 +105,10 @@ async function test() {
     const p = await browser.newPage({reducedMotion:'reduce'});
     p.setDefaultTimeout(5000);
     await p.context().route('https://apps.microsoft.com/**',r=>r.fulfill({body:'Store'}));
+    await p.context().route('https://paypal.me/**',r=>r.fulfill({body:'PayPal'}));
+    await p.context().route('https://ko-fi.com/**',r=>r.fulfill({body:'Ko-fi'}));
     await p.goto(base+'/');
-    for (const a of await p.locator('a[href^="https://apps.microsoft.com/"]').all()) {
+    for (const a of await p.locator('a[href^="https://apps.microsoft.com/"], .donation-links a').all()) {
       const [popup] = await Promise.all([p.waitForEvent('popup'),a.click()]);
       await popup.waitForLoadState();
       assert.equal(popup.url(),await a.getAttribute('href'));
@@ -133,7 +146,7 @@ async function test() {
       assert.equal(await p.evaluate(()=>window.copied),await block.locator('code').textContent());
     }
     assert.deepEqual(errors,[]);
-    console.log('60 routes at 5 widths, SEO, images, Store links, galleries, FAQ, menus and CLI copy passed.');
+    console.log('60 routes at 5 widths, SEO, images, Store and donation links, galleries, FAQ, menus and CLI copy passed.');
   } finally {
     await browser.close();
   }

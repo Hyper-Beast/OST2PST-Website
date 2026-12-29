@@ -1,4 +1,5 @@
 {
+  "donate": "Soutenir le développement d’OpenMailStudio par un don facultatif",
   "spaceQ": "Quel espace libre prévoir ?",
   "space": "Pour un OST de 50 GiB, l’assistant recommande environ 112,5 GiB pour les données temporaires et le nouveau PST. L’espace utilisé peut varier. Gardez la copie de l’OST jusqu’à la vérification du résultat.",
   "install": "Pour la version portable, extrayez OST2PST.exe du ZIP et double-cliquez dessus. Ouvrez la version du Store depuis le menu Démarrer.",

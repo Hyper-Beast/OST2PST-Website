@@ -67,6 +67,14 @@ article{text-align:center;padding-top:64px}
 .hero>p,article>p{margin:0 auto;font-size:clamp(17px,1.42vw,20px);max-width:715px;line-height:1.6;text-wrap:balance;color:#bec9e1;letter-spacing:-.015em}
 .hero>p:is(:lang(zh),:lang(ko),:lang(ja)){max-width:38em}
 .buttons{margin:30px 0 0;gap:14px;justify-content:center}
+.donations,.donation-links,.donation-links a{display:flex;align-items:center;justify-content:center}
+.donations{width:fit-content;max-width:100%;margin:70px auto 0;padding:6px 7px 6px 16px;gap:15px;border:1px solid var(--line);border-radius:15px;background:#091122eb;color:#ccd8ef;font-size:14px;text-align:center;text-wrap:balance}
+.hero .donations{margin-top:20px}
+.donation-links{gap:7px;flex:none}
+.donation-links a{gap:5px;min-height:38px;padding:0 10px;border-radius:9px;border:1px solid #c9ddff30;background:#19243c;color:white;font-weight:580}
+.donation-links a:hover{background:#253659;border-color:#99bbff90;transform:translateY(-1px)}
+.donation-links svg{stroke:none}
+.donation-links .i-external{width:13px;height:13px;stroke:#afc2e7}
 figure{position:relative;max-width:1000px;margin:56px auto 0;scroll-margin-top:40px}
 .stage{position:relative}
 .frame{position:relative;display:block;border-radius:23px;padding:9px;width:100%;background:linear-gradient(110deg,#ace5ff47,#ffffff14 40%,#cd9eff40);box-shadow:0 0 0 1px #ffffff59,inset 0 0 0 1px #ffffff15,0 28px 75px #0007,0 -5px 75px #386bff26;cursor:zoom-in;backdrop-filter:blur(14px)}
@@ -169,6 +177,9 @@ footer img{width:31px;height:31px}
   .hamburger{display:grid;place-items:center;width:36px;height:42px}
 }
 @media(max-width:760px){
+  .donations{flex-direction:column;padding:12px;gap:9px;margin-top:46px;font-size:13px}
+  .donation-links a{min-height:44px;min-width:104px;font-size:14px}
+  .hero .donations{margin-top:16px;width:min(100%,310px)}
   .bar{height:66px}
   .brand{font-size:17px;gap:8px}
   .brand img{width:32px;height:32px}

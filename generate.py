@@ -11,6 +11,9 @@ ARCHIVE = ROOT / 'build' / 'ost2pst-site.zip'
 REPO = 'https://github.com/Hyper-Beast/OST2PST'
 HOST = 'https://ost2pst.kirin.work'
 VIEWER = 'https://github.com/Hyper-Beast/OpenMailStudio'
+PAYPAL = 'https://paypal.me/KirinH93'
+KOFI = 'https://ko-fi.com/hyperbeast'
+CSS_VERSION = sha256((ROOT / 'assets/site.css').read_bytes()).hexdigest()[:12]
 STORE = 'https://apps.microsoft.com/detail/9PK80SGX7K82?cid=ost2pst_website'
 VERSION = '1.3.1.0'
 ZIP = f'{REPO}/releases/download/v{VERSION}/OST2PST-Windows-x64-v{VERSION}.zip'
@@ -75,6 +78,16 @@ def render(lang, page):
     github_icon = '<svg aria-hidden="true" class="github" viewBox="0 0 24 24"><path d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.24c-3.34.73-4.04-1.42-4.04-1.42-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.21.09 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.31 3.5 1 .11-.78.42-1.31.76-1.61-2.67-.3-5.47-1.34-5.47-5.94 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.49 5.93.43.37.82 1.11.82 2.24v3.3c0 .32.22.7.83.58A12 12 0 0 0 12 .5Z"/></svg>'
     downloads = f'''<div class="buttons">{cta}
       <a class="btn secondary" href="{ZIP}" {EXTERNAL}>{icon("export")}{t["portable"]} <small>v{VERSION}</small></a></div>'''
+    donations = f'''<aside class="donations">
+      <span>{t["donate"]}</span>
+      <div class="donation-links">
+        <a href="{PAYPAL}" {EXTERNAL}>
+          <svg aria-hidden="true" viewBox="0 0 36 36"><path fill="#6f9eff" d="M11 4H21C31 4 29 19 20 20H15L14 27H7Z"/><path fill="#44c6ff" d="M16 11H24C33 11 30 25 22 25H19L18 31H12Z"/><path fill="#2758cd" d="M16 11H24L27 11.4C27 16 24 20 20 20H14.5Z"/></svg>
+          PayPal {icon("external")}</a>
+        <a href="{KOFI}" {EXTERNAL}>
+          <svg aria-hidden="true" viewBox="3 6 39 32"><path stroke="white" stroke-width="3.5" d="M26 14h5a6 6 0 0 1 0 12h-5"/><path fill="white" d="M8 14q0-2 2-2h20v14q0 6-6 6H14q-6 0-6-6Z"/><path fill="#ff5d65" d="M19 28l-5-5c-5-5 1-10 5-5 4-5 10 0 5 5Z"/></svg>
+          Ko-fi {icon("external")}</a>
+      </div></aside>'''
     nav = f'''<a href="{url(lang,'how')}">{t["guide"]}</a>
       <a href="{url(lang,'cli')}">{t["cli"]}</a>
       <a href="{url(lang,'faq')}">{t["faq"]}</a>
@@ -146,7 +159,7 @@ def render(lang, page):
         desc = sep.join((t['retired'], t['successor'], t['availability']))
         body = f'''<div class="hero wrap">
           <h1>{t["title"]}<em>{t["accent"]}</em></h1><p>{t["lead"]}</p>{downloads}
-          {gallery}</div><section class="wrap tools"><h2>{t["how"]}</h2>
+          {donations}{gallery}</div><section class="wrap tools"><h2>{t["how"]}</h2>
           {instructions}{guides}</section>{promo}{questions}'''
     elif page in ('how', 'without'):
         desc = t['intro'] if page == 'how' else t['offline']
@@ -176,6 +189,8 @@ def render(lang, page):
         body = f'''<section class="narrow policy"><h1>{t["privacy"]}</h1>
           <p>{desc}</p><p>{t["referral"]}</p><a href="{REPO}/blob/main/PRIVACY.md" {EXTERNAL}>OST2PST · {t["privacy"]} ↗</a>
           <p><a href="https://privacy.microsoft.com/privacystatement" {EXTERNAL}>Microsoft · {t["privacy"]} ↗</a></p></section>'''
+    if page != 'home':
+        body += f'<div class="wrap">{donations}</div>'
     schema = {'@context': 'https://schema.org', '@type': 'WebPage', 'url': HOST + path,
               'inLanguage': lang, 'name': unescape(title), 'description': unescape(desc)}
     if page == 'home':
@@ -200,7 +215,7 @@ def render(lang, page):
 <meta property="og:image" content="{HOST}{image}"><meta property="og:url" content="{HOST}{path}">
 <meta name="theme-color" content="#060913"><link rel="icon" href="/assets/icon.png">
 <link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v={VERSION}"><script defer src="/assets/site.js"></script>
+<link rel="stylesheet" href="/assets/site.css?v={CSS_VERSION}"><script defer src="/assets/site.js"></script>
 <script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>
 </head><body class="{'home' if page == 'home' else 'guide' if page in ('how', 'without') else 'info'}"><div class="sky" aria-hidden="true"><canvas></canvas></div>
 {header}{notice}<main>{body}</main>{footer}</body></html>'''

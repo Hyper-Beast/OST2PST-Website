@@ -35,5 +35,6 @@ The connected Worker supplies the name. Leave build watch paths at their default
 
 - Only offer the final 1.3.1.0 portable ZIP alongside the OST2PST Microsoft Store listing. The Store link uses the fixed campaign ID `ost2pst_website`.
 - Edit translations in `locales/`. The maintenance notice links to the matching OpenMailStudio README. The OpenMailStudio download button opens its GitHub Releases page.
+- The optional PayPal and Ko-fi links support OpenMailStudio development. Keep the destinations in `generate.py` aligned with OpenMailStudio’s `src/gui/workspace_support.h`. Icons are inline so loading a page makes no requests to either provider.
 - Wizard screenshots come from the final release's native GUI tests at 192 DPI using a temporary drive and synthetic mail. The OpenMailStudio preview shows a fictional HTML reply. Keep real mailbox data out of this directory.
 - Inter is distributed under the [SIL Open Font License](assets/Inter-LICENSE.txt).

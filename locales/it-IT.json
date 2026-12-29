@@ -1,4 +1,5 @@
 {
+  "donate": "Sostieni lo sviluppo di OpenMailStudio con una donazione facoltativa",
   "spaceQ": "Quanto spazio libero serve?",
   "space": "Per un OST da 50 GiB, la procedura guidata consiglia circa 112,5 GiB per i dati temporanei e il nuovo PST. Lo spazio effettivo può variare. Conserva la copia di origine finché non hai verificato il risultato.",
   "install": "Per la versione portatile, estrai OST2PST.exe dallo ZIP e fai doppio clic sul file. Per la versione dello Store, usa il menu Start.",
